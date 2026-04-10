@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarkoKING Live TV</title>
+    
+    <link href="https://vjs.zencdn.net/8.6.1/video-js.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Video.js Container Fix */
+        .video-js { width: 100%; height: 100%; aspect-ratio: 16/9; font-family: inherit; }
+    </style>
+</head>
+<body>
+    
+    <div id="preloader">
+        <div class="loader-content">
+            <h1 class="loader-title">MarkoKING TV</h1>
+            <div class="loader-progress-bar">
+                <div id="loaderBar" class="progress-fill"></div>
+            </div>
+            <p id="loaderText" class="loader-status">Loading: 0%</p>
+        </div>
+    </div>
+
+    <div id="desktop-layout-wrapper">
+
+        <div id="fixed-header-section">
+            <header>
+                📡 MarkoKING Live Tv
+                <button id="themeSwitcherBtn" class="header-theme-btn">🌘</button>
+            </header>
+
+            <div class="fixed-content-wrapper"> 
+                <div class="video-player-container" id="videoPlayerContainer">
+                    <video id="mainPlayer" class="video-js vjs-default-skin vjs-big-play-centered" controls playsinline preload="auto"></video>
+                    
+                    <div class="premium-loader-overlay" id="premiumLoaderOverlay">
+                        <div class="premium-spinner"></div>
+                    </div>
+                </div>
+
+                <div class="quality-controls-container" id="qualityControls" style="display: none;">
+                    <button class="quality-btn active" data-quality="auto">Auto</button>
+                    <button class="quality-btn" data-quality="1080p">1080p</button>
+                    <button class="quality-btn" data-quality="720p">720p</button>
+                    <button class="quality-btn" data-quality="480p">480p</button>
+                    <button class="quality-btn" data-quality="240p">240p</button>
+                    <button class="quality-btn" data-quality="fast">Fast Mode</button>
+                </div>
+
+                <div class="scrolling-note-container">
+                    <div class="scrolling-note">
+                        Welcome to MarkoKING TV! 🏏 Enjoy Free Live Sports and TV Channels. Updated New version for PC & Mobile. 
+                        💪𝗣𝗼𝘄𝗲𝗿𝗲𝗱 𝗯𝘆 𝗠𝗮𝗿𝗸𝗼𝗞𝗜𝗡𝗚💪
+                    </div>
+                </div>
+
+                <div class="category-nav-container">
+                    <div class="category-nav" id="categoryNav">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container" id="scrollableContent">
+            <h2 class="channel-list-title">Live Channels</h2>
+            <div class="channel-grid" id="channelGrid"></div>
+            
+            <h2 class="channel-list-title" id="movieListTitle" style="display: none; margin-top: 20px;">Movies</h2>
+            <div class="movie-grid" id="movieGrid" style="display: none;"></div>
+            
+            <div class="channel-end-buttons">
+                <a href="whatsapp://channel/0029VbBJZvC5Ui2OhMKedO3m" onclick="if(!window.WhatsAppInstalled) window.location='https://whatsapp.com/channel/0029VbBJZvC5Ui2OhMKedO3m';" class="modal-btn whatsapp-btn">
+                  <span class="icon">🟢</span> WhatsApp Channel
+                </a>
+                <a href="https://www.mediafire.com/file/31y8cmao35qfj8q/MarkoKING_Tv.apk/file" target="_blank" class="modal-btn admin-btn">
+                  <span class="icon">⬇️</span> 𝗔𝗽𝗽 𝗗𝗼𝘄𝗻𝗹𝗼𝗮𝗱
+                </a>
+            </div>
+        </div>
+
+    </div> 
+    
+    <div id="fullscreen-overlay"><div class="overlay-text">💪𝗣𝗼𝘄𝗲𝗿𝗲𝗱 𝗯𝘆 𝗠𝗮𝗿𝗸𝗼𝗞𝗜𝗡𝗚💪</div></div>
+    
+    <div id="custom-error-overlay"></div>
+    <div id="custom-error-popup">
+        <div class="error-icon-circle"><span id="error-icon">⚠️</span></div>
+        <h3 id="error-title">Connection Lost</h3>
+        <p id="error-message">Please check your internet settings.</p>
+        <button id="error-retry-btn" class="modal-btn error-btn">Try Again ⟳</button>
+    </div>
+
+    <script src="https://vjs.zencdn.net/8.6.1/video.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
